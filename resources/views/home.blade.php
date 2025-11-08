@@ -8,29 +8,50 @@
   <div class="container">
     <h1 class="display-4 fw-bold">Welcome to TechPartsHub</h1>
     <p class="lead">Your trusted source for high-quality computer components and accessories.</p>
-    <form class="d-flex justify-content-center mt-4" style="max-width: 500px; margin: auto;">
-      <input class="form-control me-2" type="search" placeholder="Search products...">
-      <button class="btn btn-primary" type="submit">Search</button>
-    </form>
+  <form action="{{ route('product.view') }}" method="GET" class="d-flex justify-content-center mt-4" style="max-width: 500px; margin: auto;">
+    <input
+    class="form-control me-2"
+    type="search"
+    name="search"
+    placeholder="Search products..."
+    value="{{ request('search') }}">
+    <button class="btn btn-primary" type="submit">Search</button>
+  </form>
   </div>
 </section>
 
 <!-- Featured Products -->
 <section class="py-5">
   <div class="container">
-    <h2 class="mb-4 text-center">Available Products</h2>
+    <h2 class="mb-4 text-center">
+      @if(!empty($query))
+      Search Results for: "{{ $query }}"
+      @else
+    Available Products</h2>
+      @endif
+
     <div class="row g-4">
-      <!-- Example Product Card -->
+      @forelse($products as $product)
+      
       <div class="col-md-4">
         <div class="card h-100">
-          <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product">
-          <div class="card-body text-center">
-            <h5 class="card-title">Gaming Mouse</h5>
-            <p class="card-text">Category: Accessories</p>
-            <p class="fw-bold">₱850.00</p>
-          </div>
-        </div>
+          <img
+          src="{{ asset('storage/' . $product->picture_id) }}"
+          alt="{{ $product->name }}"
+          class="card-img-top img-fluid"
+          style="width: 100%; height: 150px; object-fit: contain; border-radius: 8px; background-color: #f8f9fa;"
+          onerror="this.src='https://via.placeholder.com/150x150?text=No+Image';"/>
+        
+        <div class="card-body text-center">
+        <h5 class="card-title">{{ $product->name }}</h5>
+        <p class="card-text">Category: {{ $product->cat }}</p>
+        <p class="fw-bold">₱{{ number_format($product->price, 2) }}</p>
       </div>
+    </div>
+</div>
+    @empty
+      <p class="text-center text-muted">No products found.</p>
+    @endforelse
     </div>
   </div>
 </section>
